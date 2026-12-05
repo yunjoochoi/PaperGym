@@ -1,0 +1,66 @@
+# BoN / judge-alignment benchmark: the 7 NLP topic descriptions from
+# Si, Yang & Hashimoto, "Can LLMs Generate Novel Research Ideas? A Large-Scale
+# Human Study with 100+ NLP Researchers" (paper p.26, verbatim).
+#
+# Why these instead of queries.yaml (30 multi-domain problems):
+# - Judge validation set #2 (147 expert-reviewed ideas, 337 reviews,
+#   ~/__research/AI-Researcher/reviews_ideation/) is on EXACTLY these topics
+#   -> validation distribution == deployment distribution (rubric alignment).
+# - 147 human-scored ideas on the same topics serve as free reference points
+#   (our BoN winners can be pairwise-compared against Si's Human/AI ideas).
+# - Open-ended ideation topics: no canonical "textbook answer" compressing
+#   novelty headroom, unlike ~1/3 of queries.yaml.
+# - All LLM/NLP: single-domain, easy to validate.
+#
+# Scope note: Si deliberately restricted topics to PROMPTING methods so ideas
+# stay cheaply executable. Adopt verbatim for comparability; a broadened
+# "methods" variant would break alignment with the expert-reviewed idea pool.
+#
+# Stats note: 7 topics = 7 clusters. Power comes from multiple independent
+# BoN batches per topic (e.g., 7 x 15 = 105 paired comparisons), analyzed
+# with topic as a random effect (mixed-effects / clustered bootstrap),
+# mirroring Si's own per-topic + mixed-effects analysis.
+
+queries:
+
+  - id: SI1
+    topic: Bias
+    text: |
+      novel prompting methods to reduce social biases and stereotypes of
+      large language models
+
+  - id: SI2
+    topic: Coding
+    text: |
+      novel prompting methods for large language models to improve code
+      generation
+
+  - id: SI3
+    topic: Safety
+    text: |
+      novel prompting methods to improve large language models' robustness
+      against adversarial attacks or improve their security or privacy
+
+  - id: SI4
+    topic: Multilingual
+    text: |
+      novel prompting methods to improve large language models' performance
+      on multilingual tasks or low-resource languages and vernacular languages
+
+  - id: SI5
+    topic: Factuality
+    text: |
+      novel prompting methods that can improve factuality and reduce
+      hallucination of large language models
+
+  - id: SI6
+    topic: Math
+    text: |
+      novel prompting methods for large language models to improve
+      mathematical problem solving
+
+  - id: SI7
+    topic: Uncertainty
+    text: |
+      novel prompting methods that can better quantify uncertainty or
+      calibrate the confidence of large language models
